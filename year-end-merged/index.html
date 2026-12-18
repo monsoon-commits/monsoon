@@ -390,6 +390,16 @@ window.__top=function(){window.__go(document.querySelector('.wrap')||document.bo
 </script>
 <style>#oc-root.instory>.hero,#oc-root.instory>.card,#oc-root.inplay>.hero,#oc-root.inplay>.card{display:none}</style>
 <style>#player.pfinal #stage{display:none}</style>
+<style>
+.pick-hint{display:inline-flex;align-items:center;gap:6px;background:#2f6b4f;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;margin:2px 0 10px}
+.pick-hint .ph-ic{display:inline-block;animation:phb 1.2s ease-in-out infinite}
+@keyframes phb{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.hcard{position:relative;box-shadow:0 2px 8px rgba(30,40,50,.10);border:1px solid #cfd6dd}
+.hcard::after{content:'\203A';position:absolute;right:12px;bottom:10px;font-size:24px;line-height:1;color:#2f8f5b;font-weight:700}
+.hcard:active{transform:scale(.985);box-shadow:0 1px 3px rgba(30,40,50,.12)}
+.hgo{display:inline-flex;align-items:center;gap:4px;background:#e9f6ef;color:#1f6f43!important;border:1px solid #bfe0cc;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.pick-hint .ph-ic{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -442,8 +452,8 @@ window.__top=function(){window.__go(document.querySelector('.wrap')||document.bo
 <p class="hub-title">바쁜 연휴 기간, 주문취소 대응도 함께 챙겨 보세요</p>
 <p class="lead" style="margin:0 0 6px">우리 가게의 상황을 눌러서 확인해요!</p>
 <p class="prog" id="prog"></p>
+<div class="pick-hint"><span class="ph-ic">👇</span> 우리 가게와 비슷한 상황을 하나 골라 눌러 주세요</div>
 <div class="hook-grid" id="hooks"></div>
-<div id="oc-back"><button class="fb" type="button" onclick="PrepTime.again()">⏱ 우리 업종 바쁜 시간 확인하기</button></div>
 </div>
 <div class="player" id="storyBox" hidden>
 <div class="card">
