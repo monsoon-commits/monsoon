@@ -389,6 +389,7 @@ window.__go=function(el,smooth){try{
 window.__top=function(){window.__go(document.querySelector('.wrap')||document.body,false)};
 </script>
 <style>#oc-root.instory>.hero,#oc-root.instory>.card,#oc-root.inplay>.hero,#oc-root.inplay>.card{display:none}</style>
+<style>#player.pfinal #stage{display:none}</style>
 </head>
 <body>
 <div class="wrap">
@@ -634,7 +635,7 @@ cv.innerHTML=''; var f=document.createElement('iframe'); f.style.cssText='width:
 $('fsum').innerHTML=sumHtml(cur); markDone(cur);
 }
 function render(){
-$('pdone').innerHTML=''; $('stage').style.height=''; $('canvas').style.cssText='';
+$('player').classList.remove('pfinal'); $('pdone').innerHTML=''; $('stage').style.height=''; $('canvas').style.cssText='';
 var g=GUIDES[cur]; if(g.frame){renderFrame(g);return;} var s=g.steps[step], cv=$('canvas');
 $('dots').innerHTML=g.steps.map(function(_,i){return '<div class="dot'+(i<=step?' on':'')+'"></div>';}).join('');
 $('prev').disabled=step===0;
@@ -657,11 +658,11 @@ if(e.target.closest('.hs')||e.target.closest('.tip')) return;
 cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake');
 };
 } else {
-window.__place=null; if(s.done){$('pdone').innerHTML='<div class="pdone"><span class="pck">✓</span><p>'+s.done[0]+'<small>'+s.done[1]+'</small></p><button type="button" class="pretry" id="pretry">다시 해보기</button></div>'; $('pretry').onclick=function(){step=0;render();};} if(s.toast){var t=document.createElement('div'); t.className='rtoast'; t.textContent=s.toast; cv.appendChild(t);}
+window.__place=null; $('player').classList.add('pfinal'); if(s.done){$('pdone').innerHTML='<div class="pdone"><span class="pck">✓</span><p>'+s.done[0]+'<small>'+s.done[1]+'</small></p><button type="button" class="pretry" id="pretry">다시 해보기</button></div>'; $('pretry').onclick=function(){step=0;render();};} if(s.toast){var t=document.createElement('div'); t.className='rtoast'; t.textContent=s.toast; cv.appendChild(t);}
 fin.innerHTML='<div class="finish"><h3>이제 직접 설정해 볼까요?</h3><p>설정은 1분이면 끝나요. 취소를 줄이면 고객 불편도, 가게 노출 걱정도 줄어요.</p><button class="fb pri" id="go">즉시 설정해요</button><button class="fb" id="other">다른 가이드 보기</button></div>';
 $('go').onclick=function(){track('rg_go_'+cur,{rg_scenario:cur}); var u=GO[cur]; if(u){window.open(u,'_blank');}else{alert('설정 화면 링크 연결 예정입니다.');}};
 $('other').onclick=function(){$('btn-home').onclick();};
-$('fsum').innerHTML=sumHtml(cur); if(window.__doneKey!==cur+':'+step){ window.__doneKey=cur+':'+step; track('rg_done_'+cur,{rg_scenario:cur}); } markDone(cur);
+$('fsum').innerHTML=sumHtml(cur); window.__go($('player'),false); if(window.__doneKey!==cur+':'+step){ window.__doneKey=cur+':'+step; track('rg_done_'+cur,{rg_scenario:cur}); } markDone(cur);
 }
 }
 $('prev').onclick=function(){ if(step>0){step--;render();} };
