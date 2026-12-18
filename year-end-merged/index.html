@@ -684,9 +684,9 @@ var pills=$('days').querySelectorAll('.pt-pill');
 pills.forEach(function(b){b.onclick=function(){pills.forEach(function(x){x.classList.remove('pt-sel')});b.classList.add('pt-sel');k=b.dataset.k;upd0()}});
 var chk=$('chk'), b1=$('b1');
 chk.onclick=function(){var on=!chk.classList.contains('pt-on');chk.classList.toggle('pt-on',on);chk.classList.toggle('pt-need',!on);b1.disabled=!on;b1.textContent=on?b1.dataset.t:'위 상자를 체크해 주세요';b1.classList.toggle('pt-need',on);sh('cm1',!on);sh('cm1b',on)};
-var RF={full:'실제 조리 시간이 더 필요할 때는 제안시간도 <b>주문 데이터를 반영해 대부분 늘어나서</b> 안내돼요',
-        most:'실제 조리 시간이 더 필요할 때는 제안시간도 <b>주문 데이터를 반영해 대부분 늘어나서</b> 안내돼요',
-        part:'실제 조리 시간이 더 필요할 때 제안시간은 <b>일부만 늘어나서</b> 안내돼요. 바쁠 땐 제안시간을 꼭 확인해 주세요'};
+var RF={full:'제안시간은 <b>주문 데이터를 반영해</b> 안내돼요. 바쁠 땐 제안시간을 먼저 확인해 주세요',
+        most:'제안시간은 <b>주문 데이터를 반영해</b> 안내돼요. 바쁠 땐 제안시간을 먼저 확인해 주세요',
+        part:'실제 조리 시간이 더 필요할 때 제안시간은 <b>일부만 늘어나서</b> 안내돼요. 바쁠 땐 제안시간을 꼭 확인해 주세요<span class="pt-rfs">*최근 주말 주문이 몰린 시간 기준</span>'};
 function result(){
   var d=cur.d[k], when=d.w, v=d.m.map(Number), mx=Math.max.apply(null,v);
   $('rt').textContent=cur.e+' '+cur.n+' · '+DN[k];
@@ -701,7 +701,7 @@ function result(){
           :'<div class="pt-kl pt-calm">이날은 평소처럼 <br><em>제안시간을 적극 활용</em>해 보세요 👍</div>')+'<div class="pt-where" style="font-size:13px;color:#6B7280;margin:-4px 0 12px">ⓘ 제안시간은 주문을 접수할 때 처음 보이는 준비시간이에요</div>'
     +'<div class="pt-st1"><div class="pt-sl">작년 '+(when?'이 시간':'이날')+' '+cur.n+' 업종 실제 조리 시간은</div>'
     +'<div class="pt-sv">'+(typeof d.r==='number'?'<span class="pt-sv2">평소보다</span> <span class="pt-big">'+d.r+'분</span> <span class="pt-sv2">정도 더 걸렸어요</span>':'<span class="pt-sv2">'+(d.r==='lt1'?'평소보다 1분 안쪽 더 걸렸어요':'평소와 비슷했어요')+'</span>')+'</div>'
-    +'<div class="pt-rfl">📈 '+RF[d.f]+'<span class="pt-rfs">*최근 주말 주문이 몰린 시간 기준</span></div></div>'
+    +'<div class="pt-rfl">📈 '+RF[d.f]+'</div></div>'
     +(when?'<div class="pt-foot">평소 시간대엔 <b>제안시간을 그대로</b> 활용해 보세요.</div>'
           :'<div class="pt-foot">그래도 갑자기 바빠지면 제안시간을 먼저 보고, 부족할 때만 조금 더해 보세요.</div>');
   last={cat:cur.n,emoji:cur.e,day:DN[k],line:when?(when+'엔 제안시간을 먼저 보고, 부족할 때만 조금 더하기'):'이날은 평소처럼 제안시간 적극 활용하기'};
