@@ -376,7 +376,18 @@
 #pt-s1 .pt-note{font-size:10px!important;line-height:1.35!important;margin-top:4px!important}
 }
 </style>
-<script>window.__top=function(){try{var w=document.querySelector('.wrap')||document.body;w.scrollIntoView({behavior:'auto',block:'start'});}catch(e){try{window.scrollTo(0,0)}catch(_){}}};</script>
+<script>
+/* 부모(배외광) 상단 고정 헤더에 가리지 않도록 여유를 두고 스크롤 */
+window.__go=function(el,smooth){try{
+  var off=(window.innerWidth<640)?100:70;
+  var a=document.getElementById('__anc');
+  if(!a){a=document.createElement('div');a.id='__anc';a.setAttribute('aria-hidden','true');a.style.cssText='position:absolute;left:0;width:1px;height:1px;visibility:hidden;pointer-events:none';document.body.appendChild(a);}
+  var y=el.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-off;
+  a.style.top=y+'px';
+  a.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});
+}catch(e){try{el.scrollIntoView({block:'start'})}catch(_){}}};
+window.__top=function(){window.__go(document.querySelector('.wrap')||document.body,false)};
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -528,7 +539,7 @@ document.querySelectorAll('.hcard').forEach(function(n){n.classList.toggle('on',
 $('player').hidden=true; $('oc-root').classList.remove('inplay'); $('storyBox').hidden=false;
 var F=HOOK[k].frames;
 $('story').innerHTML=F.map(function(f){return '<div class="fr" style="background:'+f.bg+'"><div class="sc">'+(f.rain?drops():'')+f.items.map(sitem).join('')+'</div><div class="cap">'+f.cap+'</div></div>';}).join('');
-$('storyBox').scrollIntoView({behavior:'smooth',block:'start'});
+window.__go($('storyBox'),true);
 showFrame(0); autoplay();
 }
 function showFrame(i){
@@ -548,7 +559,7 @@ $('story').onclick=function(){ if(sk && sf<HOOK[sk].frames.length-1){ showFrame(
 $('s-replay').onclick=function(){ showFrame(0); autoplay(); };
 $('s-skip').onclick=function(){ track('rg_story_skip_'+sk,{rg_scenario:sk}); showFrame(HOOK[sk].frames.length-1); };
 function startSim(){ track('rg_story_done_'+sk,{rg_scenario:sk}); clearInterval(stimer); $('storyBox').hidden=true; $('player').hidden=false; open(sk,false); }
-$('btn-home').onclick=function(){ $('player').hidden=true; $('oc-root').classList.remove('inplay'); document.querySelectorAll('.hcard').forEach(function(n){n.classList.remove('on');}); document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'}); };
+$('btn-home').onclick=function(){ $('player').hidden=true; $('oc-root').classList.remove('inplay'); document.querySelectorAll('.hcard').forEach(function(n){n.classList.remove('on');}); window.__go(document.querySelector('.hero'),true); };
 var SUM={
 pause:[['언제 쓰나요','갑자기 주문이 몰리거나 배달환경으로 정상 운영이 어려울 때'],['어떻게 하나요','전체현황·임시중지에서 전체 영업임시중지를 켜고, 사유와 시간을 정해 [적용]을 눌러요'],['끝나면','상황이 나아지면 임시중지를 꺼서 주문을 다시 받아요']],
 soldout:[['언제 쓰나요','특정 재료가 떨어져 그 메뉴를 만들 수 없을 때'],['어떻게 하나요','품절·숨김에서 메뉴를 고르고 [품절]을 눌러요'],['끝나면','품절 기간(예: 오전 9시까지)을 확인하고, 재료를 채우면 [해제]를 눌러 다시 판매해요']],
@@ -566,7 +577,7 @@ function buildOutro(){
 var ol=$('olist'); ol.innerHTML='';
 ORDER.forEach(function(k){var li=document.createElement('li'); li.dataset.k=k; li.innerHTML='<span class="ck"></span><span>'+HOOK[k].tag+'</span>'; li.onclick=function(){openStory(k);}; ol.appendChild(li);});
 $('o-go').onclick=function(){track('rg_outro_go'); var u=GO.pause; if(u){window.open(u,'_blank');}else{alert('설정 화면 링크 연결 예정입니다.');}};
-$('o-top').onclick=function(){$('player').hidden=true; $('oc-root').classList.remove('inplay'); document.querySelectorAll('.hcard').forEach(function(n){n.classList.remove('on');}); document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'});};
+$('o-top').onclick=function(){$('player').hidden=true; $('oc-root').classList.remove('inplay'); document.querySelectorAll('.hcard').forEach(function(n){n.classList.remove('on');}); window.__go(document.querySelector('.hero'),true);};
 }
 
 var TRK_SID=(function(){try{var v=sessionStorage.getItem('rgsid');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('rgsid',v);}return v;}catch(e){return Math.random().toString(36).slice(2,10);}})();
@@ -589,7 +600,7 @@ cur=k; step=0; $('oc-root').classList.add('inplay');
 document.querySelectorAll('.hcard').forEach(function(n){n.classList.toggle('on',n.dataset.k===k);});
 $('ptitle').textContent=GUIDES[k].title;
 render();
-if(!init) $('player').scrollIntoView({behavior:'smooth',block:'start'});
+if(!init) window.__go($('player'),true);
 }
 function zoomTip(tip,hs,cv){
 var st=$('stage'), img=cv._img, s=cv._s; if(!img||!img.naturalWidth) return;
@@ -647,7 +658,7 @@ cv.classList.remove('shake'); void cv.offsetWidth; cv.classList.add('shake');
 window.__place=null; if(s.done){$('pdone').innerHTML='<div class="pdone"><span class="pck">✓</span><p>'+s.done[0]+'<small>'+s.done[1]+'</small></p><button type="button" class="pretry" id="pretry">다시 해보기</button></div>'; $('pretry').onclick=function(){step=0;render();};} if(s.toast){var t=document.createElement('div'); t.className='rtoast'; t.textContent=s.toast; cv.appendChild(t);}
 fin.innerHTML='<div class="finish"><h3>이제 직접 설정해 볼까요?</h3><p>설정은 1분이면 끝나요. 취소를 줄이면 고객 불편도, 가게 노출 걱정도 줄어요.</p><button class="fb pri" id="go">즉시 설정해요</button><button class="fb" id="other">다른 가이드 보기</button></div>';
 $('go').onclick=function(){track('rg_go_'+cur,{rg_scenario:cur}); var u=GO[cur]; if(u){window.open(u,'_blank');}else{alert('설정 화면 링크 연결 예정입니다.');}};
-$('other').onclick=function(){$('hooks').scrollIntoView({behavior:'smooth',block:'start'});};
+$('other').onclick=function(){window.__go($('hooks'),true);};
 $('fsum').innerHTML=sumHtml(cur); if(window.__doneKey!==cur+':'+step){ window.__doneKey=cur+':'+step; track('rg_done_'+cur,{rg_scenario:cur}); } markDone(cur);
 }
 }
